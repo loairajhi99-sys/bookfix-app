@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "BookFix"
+description = "Arabic RTL car maintenance booking marketplace connecting vehicle owners with workshops in Saudi Arabia, with customer, workshop and admin portals."
+version = "1.0.0"
+id = "artifacts/bookfix"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24247
+
+[services.development]
+run = "pnpm --filter @workspace/bookfix run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bookfix", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/bookfix/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24247"
+BASE_PATH = "/"

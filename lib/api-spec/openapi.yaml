@@ -1,0 +1,2451 @@
+# Do not change info.title; generated import paths depend on it.
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Api",
+  "version": "0.1.0",
+  "description": "API specification"
+ },
+ "servers": [
+  {
+   "url": "/api",
+   "description": "Base API path"
+  }
+ ],
+ "paths": {
+  "/healthz": {
+   "get": {
+    "operationId": "healthCheck",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthStatus"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "operationId": "getMe",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Me"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateProfile",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Me"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/me/onboarding": {
+   "post": {
+    "operationId": "completeOnboarding",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Me"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OnboardingInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/me/dev-role": {
+   "post": {
+    "operationId": "switchDevRole",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Me"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevRoleInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/workshops": {
+   "get": {
+    "operationId": "listWorkshops",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Workshop"
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/workshops/{workshopId}": {
+   "get": {
+    "operationId": "getWorkshop",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkshopDetail"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "workshopId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/vehicles": {
+   "get": {
+    "operationId": "listVehicles",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Vehicle"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "createVehicle",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Vehicle"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VehicleInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/vehicles/{vehicleId}": {
+   "patch": {
+    "operationId": "updateVehicle",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Vehicle"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "vehicleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VehicleInput"
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteVehicle",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "204": {
+      "description": "OK"
+     }
+    },
+    "parameters": [
+     {
+      "name": "vehicleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/bookings": {
+   "get": {
+    "operationId": "listBookings",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Booking"
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pending",
+        "quote_sent",
+        "accepted",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "rejected"
+       ]
+      }
+     }
+    ]
+   },
+   "post": {
+    "operationId": "createBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BookingInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bookings/{bookingId}": {
+   "get": {
+    "operationId": "getBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/bookings/{bookingId}/quote": {
+   "post": {
+    "operationId": "quoteBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuoteInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bookings/{bookingId}/accept": {
+   "post": {
+    "operationId": "acceptQuote",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AcceptInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bookings/{bookingId}/cancel": {
+   "post": {
+    "operationId": "cancelBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/bookings/{bookingId}/reject": {
+   "post": {
+    "operationId": "rejectBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RejectInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bookings/{bookingId}/start": {
+   "post": {
+    "operationId": "startBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/bookings/{bookingId}/complete": {
+   "post": {
+    "operationId": "completeBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompleteInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bookings/{bookingId}/review": {
+   "post": {
+    "operationId": "reviewBooking",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bookings/{bookingId}/complaint": {
+   "post": {
+    "operationId": "fileComplaint",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Booking"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "bookingId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ComplaintInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/workshop/profile": {
+   "get": {
+    "operationId": "getMyWorkshop",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkshopAccount"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateMyWorkshop",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkshopAccount"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkshopInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/workshop/summary": {
+   "get": {
+    "operationId": "getWorkshopSummary",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkshopSummary"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/workshop/services": {
+   "get": {
+    "operationId": "listMyServices",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Service"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "createService",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Service"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ServiceInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/workshop/services/{serviceId}": {
+   "patch": {
+    "operationId": "updateService",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Service"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "serviceId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ServiceInput"
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteService",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "204": {
+      "description": "OK"
+     }
+    },
+    "parameters": [
+     {
+      "name": "serviceId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/admin/summary": {
+   "get": {
+    "operationId": "getAdminSummary",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminSummary"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/workshops": {
+   "get": {
+    "operationId": "listAdminWorkshops",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/WorkshopAccount"
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "suspended"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "/admin/workshops/{workshopId}/status": {
+   "post": {
+    "operationId": "setWorkshopStatus",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkshopAccount"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "workshopId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkshopStatusInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/workshops/{workshopId}/commission": {
+   "patch": {
+    "operationId": "setWorkshopCommission",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkshopAccount"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "workshopId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CommissionInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/commissions": {
+   "get": {
+    "operationId": "listCommissions",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CommissionRow"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/commissions/{workshopId}/settle": {
+   "post": {
+    "operationId": "settleCommission",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommissionRow"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "workshopId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/admin/users": {
+   "get": {
+    "operationId": "listUsers",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AdminUser"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/complaints": {
+   "get": {
+    "operationId": "listComplaints",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Complaint"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/complaints/{complaintId}/resolve": {
+   "post": {
+    "operationId": "resolveComplaint",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Complaint"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "complaintId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResolveInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/storage/uploads/request-url": {
+   "post": {
+    "operationId": "requestUploadUrl",
+    "tags": [
+     "api"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UploadUrlResponse"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UploadUrlRequest"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "HealthStatus": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "ErrorEnvelope": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "error"
+    ]
+   },
+   "Me": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "phone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "email": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "role": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "customer",
+       "workshop",
+       "admin",
+       null
+      ]
+     },
+     "workshopId": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "devRoleSwitch": {
+      "type": "boolean"
+     },
+     "photoUploadsEnabled": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "email",
+     "role",
+     "workshopId",
+     "devRoleSwitch",
+     "photoUploadsEnabled"
+    ]
+   },
+   "WorkshopInput": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 8
+     },
+     "crNumber": {
+      "type": "string",
+      "minLength": 5
+     },
+     "city": {
+      "type": "string",
+      "minLength": 2
+     },
+     "address": {
+      "type": "string"
+     },
+     "specialty": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "workingHours": {
+      "type": "string"
+     },
+     "lat": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lng": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "phone",
+     "crNumber",
+     "city",
+     "address",
+     "specialty",
+     "description",
+     "workingHours"
+    ]
+   },
+   "OnboardingInput": {
+    "type": "object",
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "customer",
+       "workshop"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 8
+     },
+     "workshop": {
+      "$ref": "#/components/schemas/WorkshopInput"
+     }
+    },
+    "required": [
+     "role",
+     "name",
+     "phone"
+    ]
+   },
+   "ProfileInput": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 8
+     }
+    },
+    "required": [
+     "name",
+     "phone"
+    ]
+   },
+   "DevRoleInput": {
+    "type": "object",
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "customer",
+       "workshop",
+       "admin"
+      ]
+     }
+    },
+    "required": [
+     "role"
+    ]
+   },
+   "Workshop": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "specialty": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "workingHours": {
+      "type": "string"
+     },
+     "lat": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lng": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "ratingAvg": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "reviewCount": {
+      "type": "integer"
+     },
+     "minPrice": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "city",
+     "address",
+     "specialty",
+     "description",
+     "workingHours",
+     "lat",
+     "lng",
+     "ratingAvg",
+     "reviewCount",
+     "minPrice"
+    ]
+   },
+   "WorkshopAccount": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "specialty": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "workingHours": {
+      "type": "string"
+     },
+     "lat": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lng": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "ratingAvg": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "reviewCount": {
+      "type": "integer"
+     },
+     "minPrice": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "crNumber": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "approved",
+       "rejected",
+       "suspended"
+      ]
+     },
+     "commissionType": {
+      "type": "string",
+      "enum": [
+       "percentage",
+       "flat"
+      ]
+     },
+     "commissionValue": {
+      "type": "number"
+     },
+     "outstandingBalance": {
+      "type": "number"
+     },
+     "bookingCount": {
+      "type": "integer"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "city",
+     "address",
+     "specialty",
+     "description",
+     "workingHours",
+     "lat",
+     "lng",
+     "ratingAvg",
+     "reviewCount",
+     "minPrice",
+     "crNumber",
+     "status",
+     "commissionType",
+     "commissionValue",
+     "outstandingBalance",
+     "bookingCount",
+     "createdAt"
+    ]
+   },
+   "Service": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "workshopId": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "basePrice": {
+      "type": "number"
+     },
+     "durationMinutes": {
+      "type": "integer"
+     },
+     "active": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "workshopId",
+     "name",
+     "description",
+     "basePrice",
+     "durationMinutes",
+     "active"
+    ]
+   },
+   "ServiceInput": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "description": {
+      "type": "string"
+     },
+     "basePrice": {
+      "type": "number",
+      "minimum": 0
+     },
+     "durationMinutes": {
+      "type": "integer",
+      "minimum": 5
+     },
+     "active": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "description",
+     "basePrice",
+     "durationMinutes",
+     "active"
+    ]
+   },
+   "Review": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "rating": {
+      "type": "integer"
+     },
+     "comment": {
+      "type": "string"
+     },
+     "customerName": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "rating",
+     "comment",
+     "customerName",
+     "createdAt"
+    ]
+   },
+   "WorkshopDetail": {
+    "type": "object",
+    "properties": {
+     "workshop": {
+      "$ref": "#/components/schemas/Workshop"
+     },
+     "services": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Service"
+      }
+     },
+     "reviews": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Review"
+      }
+     }
+    },
+    "required": [
+     "workshop",
+     "services",
+     "reviews"
+    ]
+   },
+   "VehicleInput": {
+    "type": "object",
+    "properties": {
+     "make": {
+      "type": "string",
+      "minLength": 1
+     },
+     "model": {
+      "type": "string",
+      "minLength": 1
+     },
+     "year": {
+      "type": "integer",
+      "minimum": 1970,
+      "maximum": 2030
+     },
+     "plateNumber": {
+      "type": "string",
+      "minLength": 2
+     }
+    },
+    "required": [
+     "make",
+     "model",
+     "year",
+     "plateNumber"
+    ]
+   },
+   "Vehicle": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "make": {
+      "type": "string",
+      "minLength": 1
+     },
+     "model": {
+      "type": "string",
+      "minLength": 1
+     },
+     "year": {
+      "type": "integer",
+      "minimum": 1970,
+      "maximum": 2030
+     },
+     "plateNumber": {
+      "type": "string",
+      "minLength": 2
+     }
+    },
+    "required": [
+     "id",
+     "make",
+     "model",
+     "year",
+     "plateNumber"
+    ]
+   },
+   "Booking": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "quote_sent",
+       "accepted",
+       "in_progress",
+       "completed",
+       "cancelled",
+       "rejected"
+      ]
+     },
+     "workshopId": {
+      "type": "integer"
+     },
+     "workshopName": {
+      "type": "string"
+     },
+     "workshopPhone": {
+      "type": "string"
+     },
+     "workshopAddress": {
+      "type": "string"
+     },
+     "workshopLat": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "workshopLng": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "customerName": {
+      "type": "string"
+     },
+     "customerPhone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "serviceName": {
+      "type": "string"
+     },
+     "servicePrice": {
+      "type": "number"
+     },
+     "vehicleName": {
+      "type": "string"
+     },
+     "plateNumber": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "photos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preferredDate": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "scheduledDate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     },
+     "estimatedPrice": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "quoteNote": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "quoteDuration": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "finalPrice": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "commissionAmount": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "commissionSettled": {
+      "type": "boolean"
+     },
+     "repairNotes": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "rejectReason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "review": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Review"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "hasOpenComplaint": {
+      "type": "boolean"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "status",
+     "workshopId",
+     "workshopName",
+     "workshopPhone",
+     "workshopAddress",
+     "workshopLat",
+     "workshopLng",
+     "customerName",
+     "customerPhone",
+     "serviceName",
+     "servicePrice",
+     "vehicleName",
+     "plateNumber",
+     "description",
+     "photos",
+     "preferredDate",
+     "scheduledDate",
+     "estimatedPrice",
+     "quoteNote",
+     "quoteDuration",
+     "finalPrice",
+     "commissionAmount",
+     "commissionSettled",
+     "repairNotes",
+     "rejectReason",
+     "review",
+     "hasOpenComplaint",
+     "createdAt"
+    ]
+   },
+   "BookingInput": {
+    "type": "object",
+    "properties": {
+     "workshopId": {
+      "type": "integer"
+     },
+     "serviceId": {
+      "type": "integer"
+     },
+     "vehicleId": {
+      "type": "integer"
+     },
+     "description": {
+      "type": "string",
+      "minLength": 5
+     },
+     "preferredDate": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "photos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 4
+     }
+    },
+    "required": [
+     "workshopId",
+     "serviceId",
+     "vehicleId",
+     "description",
+     "preferredDate"
+    ]
+   },
+   "QuoteInput": {
+    "type": "object",
+    "properties": {
+     "estimatedPrice": {
+      "type": "number",
+      "minimum": 0
+     },
+     "note": {
+      "type": "string"
+     },
+     "duration": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "estimatedPrice"
+    ]
+   },
+   "AcceptInput": {
+    "type": "object",
+    "properties": {
+     "scheduledDate": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "scheduledDate"
+    ]
+   },
+   "RejectInput": {
+    "type": "object",
+    "properties": {
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "CompleteInput": {
+    "type": "object",
+    "properties": {
+     "finalPrice": {
+      "type": "number",
+      "minimum": 0
+     },
+     "repairNotes": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "finalPrice"
+    ]
+   },
+   "ReviewInput": {
+    "type": "object",
+    "properties": {
+     "rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "comment": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rating"
+    ]
+   },
+   "ComplaintInput": {
+    "type": "object",
+    "properties": {
+     "message": {
+      "type": "string",
+      "minLength": 5
+     }
+    },
+    "required": [
+     "message"
+    ]
+   },
+   "Complaint": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "bookingId": {
+      "type": "integer"
+     },
+     "customerName": {
+      "type": "string"
+     },
+     "workshopName": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "resolved"
+      ]
+     },
+     "resolution": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "bookingId",
+     "customerName",
+     "workshopName",
+     "message",
+     "status",
+     "resolution",
+     "createdAt"
+    ]
+   },
+   "ResolveInput": {
+    "type": "object",
+    "properties": {
+     "resolution": {
+      "type": "string",
+      "minLength": 2
+     }
+    },
+    "required": [
+     "resolution"
+    ]
+   },
+   "WorkshopSummary": {
+    "type": "object",
+    "properties": {
+     "newRequests": {
+      "type": "integer"
+     },
+     "quoted": {
+      "type": "integer"
+     },
+     "upcoming": {
+      "type": "integer"
+     },
+     "inProgress": {
+      "type": "integer"
+     },
+     "completed": {
+      "type": "integer"
+     },
+     "earningsToday": {
+      "type": "number"
+     },
+     "earningsWeek": {
+      "type": "number"
+     },
+     "earningsMonth": {
+      "type": "number"
+     },
+     "earningsTotal": {
+      "type": "number"
+     },
+     "commissionOwed": {
+      "type": "number"
+     },
+     "ratingAvg": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "reviewCount": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "approved",
+       "rejected",
+       "suspended"
+      ]
+     },
+     "recent": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Booking"
+      }
+     }
+    },
+    "required": [
+     "newRequests",
+     "quoted",
+     "upcoming",
+     "inProgress",
+     "completed",
+     "earningsToday",
+     "earningsWeek",
+     "earningsMonth",
+     "earningsTotal",
+     "commissionOwed",
+     "ratingAvg",
+     "reviewCount",
+     "status",
+     "recent"
+    ]
+   },
+   "ServiceCount": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "count"
+    ]
+   },
+   "AdminSummary": {
+    "type": "object",
+    "properties": {
+     "customers": {
+      "type": "integer"
+     },
+     "workshops": {
+      "type": "integer"
+     },
+     "pendingWorkshops": {
+      "type": "integer"
+     },
+     "bookings": {
+      "type": "integer"
+     },
+     "activeBookings": {
+      "type": "integer"
+     },
+     "completedBookings": {
+      "type": "integer"
+     },
+     "rejectedBookings": {
+      "type": "integer"
+     },
+     "revenue": {
+      "type": "number"
+     },
+     "commissionTotal": {
+      "type": "number"
+     },
+     "commissionOutstanding": {
+      "type": "number"
+     },
+     "completionRate": {
+      "type": "number"
+     },
+     "ratingAvg": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "openComplaints": {
+      "type": "integer"
+     },
+     "topServices": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ServiceCount"
+      }
+     },
+     "recent": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Booking"
+      }
+     }
+    },
+    "required": [
+     "customers",
+     "workshops",
+     "pendingWorkshops",
+     "bookings",
+     "activeBookings",
+     "completedBookings",
+     "rejectedBookings",
+     "revenue",
+     "commissionTotal",
+     "commissionOutstanding",
+     "completionRate",
+     "ratingAvg",
+     "openComplaints",
+     "topServices",
+     "recent"
+    ]
+   },
+   "WorkshopStatusInput": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "approved",
+       "rejected",
+       "suspended"
+      ]
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "CommissionInput": {
+    "type": "object",
+    "properties": {
+     "commissionType": {
+      "type": "string",
+      "enum": [
+       "percentage",
+       "flat"
+      ]
+     },
+     "commissionValue": {
+      "type": "number",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "commissionType",
+     "commissionValue"
+    ]
+   },
+   "CommissionRow": {
+    "type": "object",
+    "properties": {
+     "workshopId": {
+      "type": "integer"
+     },
+     "workshopName": {
+      "type": "string"
+     },
+     "commissionType": {
+      "type": "string",
+      "enum": [
+       "percentage",
+       "flat"
+      ]
+     },
+     "commissionValue": {
+      "type": "number"
+     },
+     "completedCount": {
+      "type": "integer"
+     },
+     "totalCommission": {
+      "type": "number"
+     },
+     "outstandingBalance": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "workshopId",
+     "workshopName",
+     "commissionType",
+     "commissionValue",
+     "completedCount",
+     "totalCommission",
+     "outstandingBalance"
+    ]
+   },
+   "AdminUser": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "phone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "email": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "role": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "bookingCount": {
+      "type": "integer"
+     },
+     "completedCount": {
+      "type": "integer"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "email",
+     "role",
+     "bookingCount",
+     "completedCount",
+     "createdAt"
+    ]
+   },
+   "UploadUrlRequest": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "size": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "contentType": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "name",
+     "size",
+     "contentType"
+    ]
+   },
+   "UploadUrlResponse": {
+    "type": "object",
+    "properties": {
+     "uploadURL": {
+      "type": "string"
+     },
+     "objectPath": {
+      "type": "string"
+     },
+     "metadata": {
+      "$ref": "#/components/schemas/UploadUrlRequest"
+     }
+    },
+    "required": [
+     "uploadURL",
+     "objectPath"
+    ]
+   }
+  }
+ }
+}
